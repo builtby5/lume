@@ -18,6 +18,10 @@ A native, portable capture studio for Windows. Save the moment, make the cut, an
 
 </div>
 
+## Launch film
+
+[**Watch the Lume launch film**](Lume-Launch-Film.mp4) · 46 seconds, 1080p60, original SEVN soundtrack.
+
 ## Built for the moment
 
 | Capture | Edit | Share |
