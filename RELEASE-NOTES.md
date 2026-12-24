@@ -25,3 +25,6 @@ For a report, include Windows version, GPU, mode, exact steps and expected/actua
 
 ## Release integrity
 VirusTotal scan on December 24, 2026 UTC: Lume.exe 1/70 (CrowdStrike Falcon); Lume-Mobile.exe 1/70 (Bkav Pro); ZIP 1/67 (Bkav Pro). See [SECURITY.md](SECURITY.md) for exact hashes and report links. Detections remain unresolved; no safety guarantee.
+
+## Setup wizard addition
+Recommended download: `Lume-V2-Beta9-Setup-x64.exe`. Automatically retrieves FFmpeg 9.1 Essentials from its publisher over HTTPS, verifies the exact archive and extracted hashes, then installs the two original Lume executables and dependency binaries locally. Includes per-user Start Menu shortcut and uninstaller. The portable ZIP remains unchanged. Full Windows runtime installation testing is pending; the setup VirusTotal report says File analysis failed, so no valid detection count is available.

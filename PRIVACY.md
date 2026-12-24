@@ -8,3 +8,5 @@
 - Review and redact footage, screenshots and logs before sharing. Do not post secrets or private information in public issues.
 
 These notes describe the current beta rather than future cloud service terms.
+
+- The optional setup wizard makes a direct HTTPS request to GitHub for the pinned FFmpeg dependency archive. It does not upload your media, collect credentials, enable startup tasks, change firewall or antivirus settings, or add global PATH entries.

@@ -10,9 +10,9 @@ A native, portable capture studio for Windows. Save the moment, make the cut, an
 
 **V2 Beta 9 · Windows 10/11 x64 · Free beta**
 
-**Unsigned pre-release · each release file has one unresolved VirusTotal detection. Review [security details](SECURITY.md) before installing. Do not disable antivirus.**
+**Unsigned pre-release · original executables and portable ZIP each have one unresolved detection. The setup file was submitted to VirusTotal, but analysis did not complete. Review [security details](SECURITY.md) before installing. Do not disable antivirus.**
 
-[**Download Lume for Windows**](Lume-V2-Beta9-Windows-x64.zip?raw=true) · [Quick start](#quick-start) · [Release notes](RELEASE-NOTES.md) · [Privacy](PRIVACY.md)
+[**Download Windows installer**](Lume-V2-Beta9-Setup-x64.exe?raw=true) · [Portable ZIP](Lume-V2-Beta9-Windows-x64.zip?raw=true) · [Quick start](#quick-start) · [Release notes](RELEASE-NOTES.md) · [Privacy](PRIVACY.md)
 
 <img src="capture.png" width="900" alt="Lume instant replay and quick capture dashboard">
 
@@ -49,21 +49,26 @@ A native, portable capture studio for Windows. Save the moment, make the cut, an
 
 | File | Platform | Notes |
 | --- | --- | --- |
+| [Lume V2 Beta 9 — Setup](Lume-V2-Beta9-Setup-x64.exe?raw=true) | Windows 10/11 x64 | Recommended wizard; automatically downloads and verifies FFmpeg (114 MB) |
 | [Lume V2 Beta 9 — ZIP](Lume-V2-Beta9-Windows-x64.zip?raw=true) | Windows 10/11 x64 | Both portable executables, quick start, third-party notices |
 | [SHA-256 checksum](SHA256SUMS.txt) | Any | Verify the official ZIP with PowerShell |
 
-The current build is unsigned pre-release software, not a signed installer. Check the release source and checksum before running. No administrator access is required for normal use. FFmpeg is not bundled.
+The current build is unsigned pre-release software, not a signed installer. Check the release source and checksum before running. No administrator access is required for normal use. The installer obtains FFmpeg directly from its publisher, verifies pinned hashes, and places it beside Lume. The portable ZIP still requires manual FFmpeg installation.
 
 ## Release integrity
 
-[Verify SHA-256 hashes and VirusTotal status](SECURITY.md) for the exact ZIP and both .exe files. VirusTotal results (Dec 24 UTC): Lume.exe **1/70**, Lume-Mobile.exe **1/70**, ZIP **1/67** detections. The findings are not yet cleared by the reporting vendors. This release is unsigned; checksums confirm identity, not safety. Do not bypass antivirus.
+[Verify SHA-256 hashes and VirusTotal status](SECURITY.md) for the exact ZIP and both .exe files. VirusTotal results (Dec 24 UTC): Lume.exe **1/70**, Lume-Mobile.exe **1/70**, ZIP **1/67** detections; setup scan did not complete (no score verified). The findings are not yet cleared by the reporting vendors. This release is unsigned; checksums confirm identity, not safety. Do not bypass antivirus.
 
 ## Quick start
 
-1. Download and extract the ZIP. Close any older Lume instance.
-2. Download a Windows build of [FFmpeg](https://ffmpeg.org/download.html). Put `ffmpeg.exe` and `ffprobe.exe` beside `Lume.exe`, or add them to PATH.
-3. Open Lume and complete the six-step setup. Choose quality, audio, shortcuts and whether to enable Instant Replay.
-4. Start with Native / 60 FPS / 16 Mbps; test a short recording and its audio before clipping a real game.
+1. Close older Lume instances and download **Lume-V2-Beta9-Setup-x64.exe**.
+2. Run the setup wizard, read the security notice, and allow the approximately 114 MB FFmpeg download. Setup verifies the publisher's SHA-256 values before installing anything. Allow at least 500 MB free disk space and an active internet connection.
+3. Open Lume from your Start Menu, then complete the six-step in-app setup.
+4. Start with Native / 60 FPS / 16 Mbps and test capture/audio before gaming.
+
+**Portable alternative:** extract the ZIP, then manually install [FFmpeg](https://ffmpeg.org/download.html) and put ffmpeg.exe and ffprobe.exe beside Lume.exe (or on PATH).
+
+The installer is a beta and its complete Windows runtime flow has not yet been tested on a real Windows machine. It is per-user, adds an uninstall entry, and does not delete saved clips or preferences. [Installer details](INSTALLER.md).
 
 | Default shortcut | Action |
 | --- | --- |
