@@ -1,0 +1,76 @@
+name: Check Lume 12.5 draft
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [full, online]
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download exact staged asset
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $releases = gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=100" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'Release lookup failed' }
+          $draft = @($releases | Where-Object { $_.draft -and ($_.tag_name -eq 'v2.0.0-beta.12.5' -or $_.name -eq 'Lume V2 Beta 12.5 — Windows x64') })
+          if ($draft.Count -ne 1) { throw 'Expected exactly one matching draft' }
+          if ($env:PACKAGE -eq 'full') {
+            $name = 'Lume-Setup-12.5.exe'
+            $hash = 'afa135a1c278aa0acd1015be352db252a30742e5a1e4e4629298377e73cb48d3'
+          } else {
+            $name = 'Lume-Setup-12.5-Online.zip'
+            $hash = '8e54cccc92a6c5e47e22bff50e0c37e369c67e6e37a7e8c3932e5a04fbb9fc13'
+          }
+          $asset = @($draft[0].assets | Where-Object { $_.name -eq $name -and $_.state -eq 'uploaded' })
+          if ($asset.Count -ne 1) { throw "Missing $name" }
+          $path = Join-Path $env:RUNNER_TEMP $name
+          Invoke-WebRequest -Uri $asset[0].url -Headers @{Authorization="Bearer $env:GH_TOKEN";Accept='application/octet-stream'} -OutFile $path
+          if ((Get-FileHash $path -Algorithm SHA256).Hash -ne $hash) { throw 'Hash mismatch' }
+          if ($env:PACKAGE -eq 'online') {
+            $out = Join-Path $env:RUNNER_TEMP 'online'
+            Expand-Archive $path $out
+            $path = Join-Path $out 'Lume-Setup-12.5-Online.exe'
+          }
+          if (!(Test-Path $path)) { throw 'Setup missing' }
+          "LUME_SETUP=$path" >> $env:GITHUB_ENV
+      - name: Install on Windows and check runtime
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Invoke-LumeCheck($file,$arg) {
+            $job = Start-Process -FilePath $file -ArgumentList $arg -PassThru
+            if (!$job.WaitForExit(300000)) { $job.Kill(); throw "Timeout $arg" }
+            if ($job.ExitCode -ne 0) { throw "Failed $arg exit $($job.ExitCode)" }
+          }
+          $root = Join-Path $env:LOCALAPPDATA 'Programs\Lume'
+          Write-Host "Setup signature: $((Get-AuthenticodeSignature $env:LUME_SETUP).Status)"
+          Invoke-LumeCheck $env:LUME_SETUP '/S'
+          foreach ($file in 'Lume.exe','Lume-Player.exe','Lume-Profile.exe','player\player.js','ui\app.js','ffmpeg.exe','ffprobe.exe') {
+            if (!(Test-Path (Join-Path $root $file))) { throw "Missing $file" }
+          }
+          Invoke-LumeCheck "$root\Lume.exe" '--smoke'
+          Invoke-LumeCheck "$root\Lume.exe" '--profile-smoke'
+          $clip = Join-Path $env:RUNNER_TEMP 'synthetic-replay.mp4'
+          & "$root\ffmpeg.exe" -hide_banner -loglevel error -f lavfi -i 'testsrc2=size=1280x720:rate=30' -f lavfi -i 'sine=frequency=440:sample_rate=48000' -t 3 -c:v libx264 -pix_fmt yuv420p -c:a aac -y $clip
+          if ($LASTEXITCODE -ne 0) { throw 'Synthetic capture encode failed' }
+          $probe = & "$root\ffprobe.exe" -v error -show_entries stream=codec_type -of json $clip | ConvertFrom-Json
+          if (!($probe.streams.codec_type -contains 'video') -or !($probe.streams.codec_type -contains 'audio')) { throw 'Audio/video streams missing' }
+          # Reinstall the exact setup as an upgrade smoke test.
+          Invoke-LumeCheck $env:LUME_SETUP '/S'
+          Invoke-LumeCheck "$root\Lume.exe" '--smoke'
+          if (Get-Command Get-MpComputerStatus -ErrorAction SilentlyContinue) {
+            $mp = Get-MpComputerStatus -ErrorAction SilentlyContinue
+            if ($mp -and $mp.AntivirusEnabled -and (Get-Command Start-MpScan -ErrorAction SilentlyContinue)) {
+              try { Start-MpScan -ScanType CustomScan -ScanPath $root; Write-Host 'Defender custom scan requested.' } catch { Write-Warning 'Defender scan unavailable on runner' }
+            } else { Write-Warning 'Defender is unavailable or disabled on runner' }
+          }
+          Write-Host 'Native setup, installed binaries, smoke tests, synthetic A/V and reinstall completed.'
