@@ -6,100 +6,59 @@
 
 ### Capture. Edit. Share.
 
-A native, portable capture studio for Windows. Save the moment, make the cut, and share it on your terms.
+A native Windows capture studio. Save the moment, make the cut, and share it on your terms.
 
-**V2 Beta 9 · Windows 10/11 x64 · Free beta**
+**V2 Beta 12.5 · Windows 10/11 x64 · Free public beta**
 
-**Unsigned pre-release · original executables and portable ZIP each have one unresolved detection. The setup file was submitted to VirusTotal, but analysis did not complete. Review [security details](SECURITY.md) before installing. Do not disable antivirus.**
+[**Download Windows installer**](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.5/Lume-Setup-12.5.exe) · [Online installer](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.5/Lume-Setup-12.5-Online.zip) · [Website](https://builtby5.github.io/lume/) · [Release notes](RELEASE-NOTES.md) · [Privacy](PRIVACY.md)
 
-[**Download Windows installer**](Lume-V2-Beta9-Setup-x64.exe?raw=true) · [Portable ZIP](Lume-V2-Beta9-Windows-x64.zip?raw=true) · [Quick start](#quick-start) · [Release notes](RELEASE-NOTES.md) · [Privacy](PRIVACY.md)
+**Unsigned pre-release. The exact new packages have no verified completed independent antivirus scan. Keep antivirus enabled; [review verification details](SECURITY.md).**
 
-<img src="capture.png" width="900" alt="Lume instant replay and quick capture dashboard">
+<img src="capture.png" width="900" alt="Earlier Lume capture dashboard preview">
+
+*Earlier public interface preview; the new beta introduces the replay overlay, player, profiles and updater.*
 
 </div>
 
-## Launch film
+## New in Beta 12.5
 
-[**Watch the Lume launch film**](Lume-Launch-Film.mp4) · 46 seconds, 1080p60, original SEVN soundtrack.
+- **Instant Replay overlay:** Alt+V opens the recent clip menu without leaving the game; Alt+X saves a replay. Customizable keys, opacity, movable compact playback and expand mode.
+- **Lume Player:** in-app playback, seek, trim, preview audio, file clipboard copy and save a new clip. Repaired connection-reset issue.
+- **Automatic updates:** installed Lume shortcuts check upon launch and every 15 minutes, prompt Update / Not right now, verify packages, restart, preserve recordings/settings and remove obsolete managed app files.
+- **Capture improvements:** setup audio/video checks, automatic CPU fallback at 30 FPS if hardware encoding fails, native through 4K capture presets, configurable bitrate, independent microphone control and Sonar routing.
+- **Profile/account beta:** optional email verification and recovery, browser-based Google sign-in, passkey/security settings, editable private-by-default profiles, handles, images and connections. Capture works locally without an account.
+- **Screenshot and advanced clip editing:** markup, crop, trim, effects, export and file clipboard actions; optional Discord game presence.
 
-## Built for the moment
-
-| Capture | Edit | Share |
-| --- | --- | --- |
-| Save recent gameplay with Instant Replay, record your screen, or grab a screenshot. | Trim, adjust sound, sharpen, crop, annotate and redact without overwriting the original. | Copy an edited clip or screenshot, export a new file, or browse your library on your phone over private Wi-Fi. |
-
-### In this build
-
-- **Instant Replay** with configurable buffer length, shortcuts and an opt-in capture switch.
-- **Screen recording** and **Screenshot Studio**, including adjustable capture quality, markup, cropping, redaction and copy/save actions.
-- **Clip editor** with playback preview, trim handles, volume, effects, sharpening, portrait-friendly export and Copy Trim.
-- **Audio control** with selectable inputs/outputs, independent mic toggle and Sonar channel mode.
-- **Capture presets** from native resolution to 4K UHD, 30/60/120 FPS, 8–150 Mbps targets, and NVIDIA NVENC or compatibility mode. 4K/120 is experimental and hardware-dependent.
-- **Optional Discord presence** for supported native games and named GeForce NOW streams. Replay must be on; activity is opt-in.
-- **Mobile library beta** with QR pairing, local browsing, playback, trim, effects and export rendered on your PC.
-- Portable Rust desktop build, no account required. Extra utilities remain available from Tools.
-
-<div align="center">
-<img src="screenshot-studio.png" width="900" alt="Lume Screenshot Studio with markup tools">
-<br>
-<img src="mobile.png" width="900" alt="Lume mobile Library, Studio and Settings beta preview">
-</div>
+[Complete changelog and known limitations](RELEASE-NOTES.md).
 
 ## Download
 
-| File | Platform | Notes |
-| --- | --- | --- |
-| [Lume V2 Beta 9 — Setup](Lume-V2-Beta9-Setup-x64.exe?raw=true) | Windows 10/11 x64 | Recommended wizard; automatically downloads and verifies FFmpeg (114 MB) |
-| [Lume V2 Beta 9 — ZIP](Lume-V2-Beta9-Windows-x64.zip?raw=true) | Windows 10/11 x64 | Both portable executables, quick start, third-party notices |
-| [SHA-256 checksum](SHA256SUMS.txt) | Any | Verify the official ZIP with PowerShell |
-
-The current build is unsigned pre-release software, not a signed installer. Check the release source and checksum before running. No administrator access is required for normal use. The installer obtains FFmpeg directly from its publisher, verifies pinned hashes, and places it beside Lume. The portable ZIP still requires manual FFmpeg installation.
-
-## Release integrity
-
-[Verify SHA-256 hashes and VirusTotal status](SECURITY.md) for the exact ZIP and both .exe files. VirusTotal results (Dec 24 UTC): Lume.exe **1/70**, Lume-Mobile.exe **1/70**, ZIP **1/67** detections; setup scan did not complete (no score verified). The findings are not yet cleared by the reporting vendors. This release is unsigned; checksums confirm identity, not safety. Do not bypass antivirus.
+| File | Use |
+| --- | --- |
+| [Full setup](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.5/Lume-Setup-12.5.exe) | Recommended; FFmpeg and fixes included |
+| [Online setup ZIP](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.5/Lume-Setup-12.5-Online.zip) | Small verified downloader |
+| [Updater payload](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.5/Lume-Update-x64.zip) | Automatic updating; not the manual installer |
+| [SHA-256 checksums](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.5/SHA256SUMS-12.5.txt) | Verify exact packages |
 
 ## Quick start
 
-1. Close older Lume instances and download **Lume-V2-Beta9-Setup-x64.exe**.
-2. Run the setup wizard, read the security notice, and allow the approximately 114 MB FFmpeg download. Setup verifies the publisher's SHA-256 values before installing anything. Allow at least 500 MB free disk space and an active internet connection.
-3. Open Lume from your Start Menu, then complete the six-step in-app setup.
-4. Start with Native / 60 FPS / 16 Mbps and test capture/audio before gaming.
+1. Stop recording and close Lume; run the full setup on Windows x64. Allow at least 1 GB free plus room for recordings.
+2. Launch the installed **Lume Beta 12** Start menu/desktop shortcut to enable update checks.
+3. Enable Instant Replay and wait for Replay ready. Start with Native / 60 FPS / 16 Mbps and test audio.
+4. Use Alt+X to save, Alt+V to view recent clips; use borderless/windowed mode for the overlay.
 
-**Portable alternative:** extract the ZIP, then manually install [FFmpeg](https://ffmpeg.org/download.html) and put ffmpeg.exe and ffprobe.exe beside Lume.exe (or on PATH).
+## Known limitations
 
-The installer is a beta and its complete Windows runtime flow has not yet been tested on a real Windows machine. It is per-user, adds an uninstall entry, and does not delete saved clips or preferences. [Installer details](INSTALLER.md).
+Device-specific capture performance, exclusive fullscreen, Discord display, 4K/120 FPS, and live account providers need broader testing. Apple sign-in, mobile sharing, cloud clip sync/storage and Lume+ are not active. Launch through installed shortcuts; directly opening Lume.exe bypasses the update check. The legacy uninstaller may leave updater/manifest files. New-version live download is not yet tested against a future public release.
 
-| Default shortcut | Action |
-| --- | --- |
-| `Alt + X` | Save instant replay (when enabled) |
-| `Alt + F9` | Start / stop screen recording |
-| `Alt + F8` | Screenshot |
-| `Alt + F7` | Color picker |
+[Installer and updates](INSTALLER.md) · [Privacy](PRIVACY.md) · [Security and checksums](SECURITY.md)
 
-Shortcuts can be customized in Keybinds.
+## Launch film
 
-## Lume on your phone
+[Watch the original launch film](Lume-Launch-Film.mp4) (earlier interface showcase).
 
-Keep both executables together. Open **Library → Mobile**, type `START`, then scan the QR code on a phone connected to the same trusted private Wi-Fi. Add the page to your Home Screen from Safari or Chrome. The PC must remain awake. Type `Q` to stop sharing, `D` to revoke devices, or `R` for a new QR. Never expose this local HTTP service to the public internet.
-
-## Privacy and safety
-
-Local capture by default. Direct microphone capture and game presence are opt-in. The mobile service is opt-in and local network only. No cloud upload or account service is connected in Beta 9. [Privacy & data details](PRIVACY.md).
-
-## Feedback
-
-This is a beta: live Windows capture performance, some device/GPU combinations and actual Discord display behavior still need broader testing. Please share your Windows version, GPU, capture configuration, exact steps and expected vs. actual result. Redact private information before attaching logs or screenshots.
-
-## What's next
-
-- Cloud library and optional automatic sync
-- Accounts, unique handles, private-by-default profiles and clip publishing
-- Lume+ storage options; core capture and editing remain the focus
-- More hardware testing and release signing
-
-These are planned, not active features. The initial planned free cloud quota is 5 GB, subject to deployment and cost testing.
+Report exact steps, Windows version, GPU, settings and expected vs. actual behavior. Never post personal tokens or private footage.
 
 ---
 
-Original Lume artwork and native interface. Game marks belong to their respective owners. FFmpeg is a separate dependency. Inspired by QUANT; Lume does not bundle QUANT code or artwork. This is a binary beta distribution; no open-source license for Lume is asserted here.
+Original Lume artwork and native interface. Game marks belong to their owners. FFmpeg is separate GPLv3 software; see [installer provenance](INSTALLER.md). This is a binary beta distribution; no open-source license for Lume is asserted here.
