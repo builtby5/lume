@@ -1,12 +1,10 @@
-# Lume Beta 9 — Privacy
+# Lume Beta 12.5 — Privacy
 
-- Captures are stored locally in the user's Videos/Lume directory by default. Settings are in LocalAppData/Lume.
-- Replay requires explicit activation. Direct microphone recording starts off each session. Audible mic monitoring in system playback may still be captured when direct microphone recording is off.
-- Optional game detection uses known executable basenames and supported game/window titles, and delivers recognized game/provider, artwork reference and elapsed activity to the local Discord client. No Discord credentials are requested. Disable detection or stop replay to clear activity.
-- Mobile sharing starts only on request. It uses local HTTP and a short-lived, single-use QR pairing flow. Trusted-device hashes are stored on the PC. Use only trusted private Wi-Fi, do not expose ports, and revoke paired devices when necessary. Clips remain on the PC; copies can be downloaded or exported.
-- No hosted account, cloud storage, public profiles or automatic cloud uploads operate in this beta. No app analytics or telemetry system is included. User-selected network tools may open a browser with the chosen text after confirmation.
-- Review and redact footage, screenshots and logs before sharing. Do not post secrets or private information in public issues.
-
-These notes describe the current beta rather than future cloud service terms.
-
-- The optional setup wizard makes a direct HTTPS request to GitHub for the pinned FFmpeg dependency archive. It does not upload your media, collect credentials, enable startup tasks, change firewall or antivirus settings, or add global PATH entries.
+- Clips stay locally in Videos/Lume by default; settings and local session data are in LocalAppData/Lume. Capture doesn't require an account. Replay and direct microphone capture are opt-in; system playback can include audible mic monitoring.
+- Optional presence recognizes supported executable/window names and sends recognized game/provider artwork and elapsed activity to the local Discord client. No Discord login credentials are requested. Disable presence when you don't want activity shared.
+- The optional profile/account feature uses Lume's online account service (Supabase) for authentication and profile data you choose to provide: email, sign-in/security factors, unique handle, display name, profile images, banner, about text, social links and connections. New profiles start private. If made visible, profile information can be seen by signed-in members; changing to private may clear follows/followers after confirmation. Social links are self-reported.
+- Email codes can be entered on the desktop; Google sign-in uses the default browser; passkeys are scoped to the desktop origin. Sign out on shared machines. Local navigation avatar cache is cleared on logout. Do not share verification codes, passwords or tokens.
+- This beta does not upload clips or operate cloud clip sync/storage. Mobile sharing and Apple sign-in are excluded. Older Beta 9 mobile local-sharing instructions do not apply here.
+- The installer and updater make HTTPS requests to official GitHub releases to obtain/verify packages and check for new releases. The installed shortcut starts the update monitor while Lume runs, polling every 15 minutes. The updater does not upload footage or require GitHub sign-in. Updates require the user's Update choice.
+- No global firewall or antivirus changes are made. Updates only replace manifest-listed app files and remove obsolete managed files; recordings, settings and local account data are not update-package targets. Temporary downloads/backups may remain after a failed update for recovery.
+- Uninstalling retains clips/settings/account session data; sign out first on a shared PC. Review and redact logs and footage before posting feedback.
