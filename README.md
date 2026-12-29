@@ -14,9 +14,9 @@ A native Windows capture studio. Save the moment, make the cut, and share it on 
 
 **Unsigned pre-release. The exact new packages have no verified completed independent antivirus scan. Keep antivirus enabled; [review verification details](SECURITY.md).**
 
-<img src="capture.png" width="900" alt="Earlier Lume capture dashboard preview">
+<img src="capture-beta12.webp" width="900" alt="Lume Beta 12-series capture dashboard with replay armed">
 
-*Earlier public interface preview; the new beta introduces the replay overlay, player, profiles and updater.*
+*Beta 12-series capture interface; replay armed.*
 
 </div>
 
@@ -55,7 +55,11 @@ Device-specific capture performance, exclusive fullscreen, Discord display, 4K/1
 
 ## Launch film
 
-[Watch the original launch film](Lume-Launch-Film.mp4) (earlier interface showcase).
+[**Watch For the Moment — the new Beta 12.5 launch film**](https://builtby5.github.io/lume/#film) · 70 seconds, 1080p, original soundtrack and ElevenLabs narration.
+
+[<img src="film-beta12.5.webp" width="720" alt="For the Moment launch film">](https://builtby5.github.io/lume/#film)
+
+The updated [website](https://builtby5.github.io/lume/) includes the capture dashboard, a real Windows player test, preferences, tools and profile previews.
 
 Report exact steps, Windows version, GPU, settings and expected vs. actual behavior. Never post personal tokens or private footage.
 
