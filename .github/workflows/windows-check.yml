@@ -1,0 +1,53 @@
+name: Check Lume 12.5 draft
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - name: Test staged installer and profile host
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $release = gh api "repos/$env:GITHUB_REPOSITORY/releases" | ConvertFrom-Json
+          $asset = @($release | Where-Object { $_.draft -and $_.tag_name -eq 'v2.0.0-beta.12.5' } | ForEach-Object { $_.assets } | Where-Object name -eq 'Lume-Setup-12.5.exe')
+          if ($asset.Count -ne 1) { throw "Expected one setup file in draft" }
+          $setup = Join-Path $env:RUNNER_TEMP 'Lume-Setup-12.5.exe'
+          Invoke-WebRequest -Uri $asset[0].url -Headers @{Authorization="Bearer $env:GH_TOKEN";Accept="application/octet-stream"} -OutFile $setup
+          if ((Get-FileHash $setup).Hash -ne 'afa135a1c278aa0acd1015be352db252a30742e5a1e4e4629298377e73cb48d3') { throw "Unexpected installer hash" }
+          Remove-Item Env:GH_TOKEN
+          function Invoke-LumeCheck($file,$arg) {
+            $job = Start-Process -FilePath $file -ArgumentList $arg -PassThru
+            if (!$job.WaitForExit(120000)) { $job.Kill(); throw "Timeout $arg" }
+            if ($job.ExitCode -ne 0) { throw "Failed $arg exit $($job.ExitCode)" }
+          }
+          $root = Join-Path $env:LOCALAPPDATA 'Programs\Lume'
+          Invoke-LumeCheck $setup '/S'
+          Write-Host 'Clean install passed'
+          foreach ($file in 'Lume.exe','Lume-Player.exe','Lume-Profile.exe','player\player.js','ui\app.js','ffmpeg.exe','ffprobe.exe') {
+            if (!(Test-Path (Join-Path $root $file))) { throw "Missing $file" }
+          }
+          Invoke-LumeCheck "$root\Lume.exe" '--smoke'
+          Invoke-LumeCheck "$root\Lume.exe" '--profile-smoke'
+          Invoke-LumeCheck $setup '/S'
+
+          $clip = Join-Path $env:RUNNER_TEMP 'Lume clip.mp4'
+          & "$root\ffmpeg.exe" -v error -f lavfi -i testsrc2=size=640x360:rate=60 -f lavfi -i sine=frequency=400 -t 5 -c:v libx264 -preset ultrafast -c:a aac $clip
+          if ($LASTEXITCODE -ne 0) { throw 'Encoding failed' }
+          $player = Start-Process "$root\Lume-Player.exe" -ArgumentList ('"'+$clip+'"') -PassThru
+          try {
+            $valid = $false
+            for ($i=0; $i -lt 25; $i++) {
+              Start-Sleep 1
+              $player.Refresh()
+              if ($player.HasExited) { throw 'Player terminated' }
+              $socket = Get-NetTCPConnection -State Listen -OwningProcess $player.Id -ErrorAction SilentlyContinue | Where-Object LocalAddress -eq '127.0.0.1'
+              if ($socket -and $player.MainWindowHandle -ne 0) { $valid = $true; break }
+            }
+            if (!$valid) { throw 'Player window and stream did not initialize' }
+            Write-Host 'Player startup passed'
+          } finally { if (!$player.HasExited) { $player.Kill() } }
