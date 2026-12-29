@@ -9,3 +9,12 @@
 .beta-warning{font-size:12px;color:#dbc8a7;margin-top:12px;max-width:440px}.beta-warning a{text-decoration:underline;color:#e9d5bc}.download .beta-warning{margin:12px 0 0;font-size:12px}
 
 .launch-film{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:24px;background:#07090d;box-shadow:0 25px 65px #0007}
+
+/* Beta 12-series visual refresh */
+.fresh-gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0 20px;align-items:stretch}
+.fresh-gallery figure,.profile-shot{margin:0;padding:12px;background:linear-gradient(140deg,#ffffff0e,#ffffff03);border:1px solid var(--line);border-radius:22px;overflow:hidden;min-width:0}
+.fresh-gallery img,.profile-shot img{display:block;width:100%;height:auto;border-radius:13px}
+.fresh-gallery figcaption,.profile-shot figcaption{display:grid;gap:6px;padding:16px 8px 5px;color:#a8b3c2;font-size:13px;line-height:1.5}
+.fresh-gallery figcaption strong{color:#eef3fc;font-size:17px}
+.profile-shot{margin:24px auto;max-width:1000px}
+@media(max-width:700px){.fresh-gallery{grid-template-columns:1fr;gap:12px}.fresh-gallery figure,.profile-shot{border-radius:16px;padding:8px}.fresh-gallery figcaption,.profile-shot figcaption{padding:12px 6px 4px}}
