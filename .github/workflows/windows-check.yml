@@ -21,7 +21,10 @@ jobs:
           SCENARIO: ${{ matrix.scenario }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $release = @(gh api "repos/$env:GITHUB_REPOSITORY/releases" | ConvertFrom-Json | Where-Object { $_.draft -and ($_.tag_name -eq 'v2.0.0-beta.12.6' -or $_.name -eq 'Lume V2 Beta 12.6') })
+          $releases = gh api "repos/$env:GITHUB_REPOSITORY/releases" | ConvertFrom-Json
+          $release = @($releases | Where-Object { $_.draft -and ($_.tag_name -eq 'v2.0.0-beta.12.6' -or $_.name -eq 'Lume V2 Beta 12.6') })
+          Write-Host "Release count: $(@($releases).Count); 12.6 draft matches: $($release.Count)"
+          if ($release.Count -eq 0) { Write-Host "Draft count: $(@($releases | Where-Object draft).Count)" }
           if ($release.Count -ne 1) { throw 'Expected exact single 12.6 draft' }
           function Get-Asset($name,$hash) {
             $asset = @($release[0].assets | Where-Object name -eq $name)
