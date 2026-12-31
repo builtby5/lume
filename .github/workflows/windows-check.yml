@@ -1,42 +1,102 @@
-name: Check Lume 12.5 draft
-on: workflow_dispatch
+name: Verify Lume 12.6 draft
+on:
+  push:
+    branches: [ci/lume-12.6-windows]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   installer:
     runs-on: windows-latest
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [clean, upgrade]
     steps:
-      - name: Test staged installer and profile host
+      - name: Validate exact staged package and native startup
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
+          SCENARIO: ${{ matrix.scenario }}
         run: |
-          $ErrorActionPreference = "Stop"
-          $release = gh api "repos/$env:GITHUB_REPOSITORY/releases" | ConvertFrom-Json
-          $asset = @($release | Where-Object { $_.draft -and $_.tag_name -eq 'v2.0.0-beta.12.5' } | ForEach-Object { $_.assets } | Where-Object name -eq 'Lume-Setup-12.5.exe')
-          if ($asset.Count -ne 1) { throw "Expected one setup file in draft" }
-          $setup = Join-Path $env:RUNNER_TEMP 'Lume-Setup-12.5.exe'
-          Invoke-WebRequest -Uri $asset[0].url -Headers @{Authorization="Bearer $env:GH_TOKEN";Accept="application/octet-stream"} -OutFile $setup
-          if ((Get-FileHash $setup).Hash -ne 'afa135a1c278aa0acd1015be352db252a30742e5a1e4e4629298377e73cb48d3') { throw "Unexpected installer hash" }
+          $ErrorActionPreference = 'Stop'
+          $release = @(gh api "repos/$env:GITHUB_REPOSITORY/releases" | ConvertFrom-Json | Where-Object { $_.draft -and ($_.tag_name -eq 'v2.0.0-beta.12.6' -or $_.name -eq 'Lume V2 Beta 12.6') })
+          if ($release.Count -ne 1) { throw 'Expected exact single 12.6 draft' }
+          function Get-Asset($name,$hash) {
+            $asset = @($release[0].assets | Where-Object name -eq $name)
+            if ($asset.Count -ne 1) { throw "Missing draft asset $name" }
+            $dest = Join-Path $env:RUNNER_TEMP $name
+            Invoke-WebRequest -Uri $asset[0].url -Headers @{Authorization="Bearer $env:GH_TOKEN";Accept="application/octet-stream"} -OutFile $dest
+            if ((Get-FileHash $dest).Hash -ne $hash) { throw "Draft hash mismatch $name" }
+            return $dest
+          }
+          $setup = Get-Asset 'Lume-Setup-12.6.exe' '41e2414e26f358dcea21c5848f0ccf24f4b525fd9a72b27514de4e9b3295b051'
+          $online = Get-Asset 'Lume-Setup-12.6-Online.zip' 'd504f461a85a8d174f3a4f39a5d38ab6c5d968dc57e31c720ce8dffda08e5879'
+          $bundle = Get-Asset 'Lume-Update-x64.zip' '92501739cec247e532fc77dfa839e070b9b7e59ad92c68924228d710cb814106'
           Remove-Item Env:GH_TOKEN
           function Invoke-LumeCheck($file,$arg) {
-            $job = Start-Process -FilePath $file -ArgumentList $arg -PassThru
+            $job = Start-Process -FilePath $file -ArgumentList $arg -PassThru -WindowStyle Hidden
             if (!$job.WaitForExit(120000)) { $job.Kill(); throw "Timeout $arg" }
             if ($job.ExitCode -ne 0) { throw "Failed $arg exit $($job.ExitCode)" }
           }
           $root = Join-Path $env:LOCALAPPDATA 'Programs\Lume'
-          Invoke-LumeCheck $setup '/S'
-          Write-Host 'Clean install passed'
-          foreach ($file in 'Lume.exe','Lume-Player.exe','Lume-Profile.exe','player\player.js','ui\app.js','ffmpeg.exe','ffprobe.exe') {
-            if (!(Test-Path (Join-Path $root $file))) { throw "Missing $file" }
+          $data = Join-Path $env:LOCALAPPDATA 'Lume'
+          $clips = Join-Path $env:USERPROFILE 'Videos\Lume'
+          if ($env:SCENARIO -eq 'upgrade') {
+            $prior = Join-Path $env:RUNNER_TEMP 'old.exe'
+            Invoke-WebRequest 'https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.5/Lume-Setup-12.5.exe' -OutFile $prior
+            Invoke-LumeCheck $prior '/S'
+            if ((Get-Content "$root\lume-update-manifest.json" -Raw | ConvertFrom-Json).version -ne 'v2.0.0-beta.12.5') { throw 'Old install version wrong' }
+            New-Item -ItemType Directory -Force $data,$clips | Out-Null
+            Set-Content -LiteralPath "$data\qa-settings.txt" -Value 'preserve settings'
+            Set-Content -LiteralPath "$clips\qa-clip.txt" -Value 'preserve clip'
           }
+          Invoke-LumeCheck $setup '/S'
+          $manifest = Get-Content "$root\lume-update-manifest.json" -Raw | ConvertFrom-Json
+          if ($manifest.version -ne 'v2.0.0-beta.12.6') { throw 'Wrong release version' }
+          if (@($manifest.files.PSObject.Properties).Count -ne 35) { throw 'Managed inventory wrong' }
+          foreach ($file in $manifest.files.PSObject.Properties) {
+            if ((Get-FileHash (Join-Path $root $file.Name)).Hash -ne $file.Value) { throw "Installed file hash mismatch $($file.Name)" }
+          }
+          if ($env:SCENARIO -eq 'upgrade') {
+            if ((Get-Content "$data\qa-settings.txt") -ne 'preserve settings' -or (Get-Content "$clips\qa-clip.txt") -ne 'preserve clip') { throw 'User files altered' }
+          }
+          Write-Host "PASS $env:SCENARIO installation, 35 hashes"
           Invoke-LumeCheck "$root\Lume.exe" '--smoke'
           Invoke-LumeCheck "$root\Lume.exe" '--profile-smoke'
-          Invoke-LumeCheck $setup '/S'
-
-          $clip = Join-Path $env:RUNNER_TEMP 'Lume clip.mp4'
-          & "$root\ffmpeg.exe" -v error -f lavfi -i testsrc2=size=640x360:rate=60 -f lavfi -i sine=frequency=400 -t 5 -c:v libx264 -preset ultrafast -c:a aac $clip
+          $app = Get-Content "$root\ui\app.js" -Raw
+          if (!$app.Contains('p.early_supporter===true') -or !$app.Contains('Early Supporter') -or $app.Contains('mountCommunity')) { throw 'Badge or Community gate incorrect' }
+          Write-Host 'PASS native profile host and production badge code, Community absent'
+          $log = Join-Path $env:RUNNER_TEMP 'update-test.txt'
+          Invoke-LumeCheck "$root\Lume-Updater.exe" ('--self-test "'+$log+'"')
+          Get-Content $log
+          if ($env:SCENARIO -eq 'clean') {
+            Invoke-LumeCheck $setup '/S'
+            Write-Host 'PASS reinstall'
+          }
+          $shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'Lume Beta 12.lnk'
+          $lnk = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
+          if ($lnk.TargetPath -ne "$root\Lume-Updater.exe" -or $lnk.Arguments -ne '--launch') { throw 'Wrong Start shortcut' }
+          $launcher = Start-Process -FilePath $lnk.TargetPath -ArgumentList $lnk.Arguments -PassThru
+          try {
+            $first = $null
+            for ($i=0; $i -lt 25; $i++) {
+              Start-Sleep 1
+              $p = @(Get-Process Lume -ErrorAction SilentlyContinue)
+              if ($p.Count -eq 1 -and $p[0].MainWindowHandle -ne 0) { $first=$p[0].Id; break }
+            }
+            if (!$first) { throw 'Lume did not open from Start shortcut' }
+            $second = Start-Process -FilePath $lnk.TargetPath -ArgumentList $lnk.Arguments -PassThru
+            Start-Sleep 3
+            $live = @(Get-Process Lume -ErrorAction SilentlyContinue)
+            if ($live.Count -ne 1 -or $live[0].Id -ne $first) { throw 'Duplicate or replaced Lume process' }
+            Write-Host 'PASS same PID after invoking Start shortcut twice'
+          } finally {
+            Get-Process Lume,Lume-Updater,Lume-Player,Lume-Profile -ErrorAction SilentlyContinue | Stop-Process -Force
+          }
+          $clip = Join-Path $env:RUNNER_TEMP 'sample.mp4'
+          & "$root\ffmpeg.exe" -v error -f lavfi -i testsrc2=size=640x360:rate=60 -f lavfi -i sine=frequency=400 -t 3 -c:v libx264 -preset ultrafast -c:a aac $clip
           if ($LASTEXITCODE -ne 0) { throw 'Encoding failed' }
           $player = Start-Process "$root\Lume-Player.exe" -ArgumentList ('"'+$clip+'"') -PassThru
           try {
@@ -49,5 +109,5 @@ jobs:
               if ($socket -and $player.MainWindowHandle -ne 0) { $valid = $true; break }
             }
             if (!$valid) { throw 'Player window and stream did not initialize' }
-            Write-Host 'Player startup passed'
+            Write-Host 'PASS Player startup'
           } finally { if (!$player.HasExited) { $player.Kill() } }
