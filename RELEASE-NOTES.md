@@ -1,4 +1,34 @@
-# Lume V2 Beta 12.6 — Windows x64
+# Lume V2 Beta 12.7 — Windows x64
+
+[Official release](https://github.com/builtby5/lume/releases/tag/v2.0.0-beta.12.7) | [Website](https://builtby5.github.io/lume/)
+
+**Desktop release. Community and Mobile Beta will ship together after production and device validation.**
+
+## What's new
+- **Instant Replay menu:** improved foreground-game and monitor selection, recent-clip playback, focus restoration and capture exclusion. Borderless/windowed fullscreen is recommended; exclusive fullscreen is not verified.
+- **Voice Clip (Beta):** opt-in, session-only local voice commands such as “Lume, clip that” and “clip that.” Includes guided voice setup, local encrypted voice features and optional microphone noise cleanup. No setup recording or transcript is sent online; physical microphone accuracy varies and has not been established. Direct mic recording remains a separate setting.
+- **Discord and Roblox:** redesigned local presence and better Roblox experience/launcher detection. Actual third-party presence across devices is not yet broadly verified.
+- **New Year for one day:** a seasonal loading accent and gold display-name shimmer on January 1, 2027 local time, automatically reverting January 2.
+- **Installer and updater:** Start menu/desktop shortcut is now Lume; version in About. Clean setup and copied 12.6 upgrade passed; existing clips/settings are retained. 12.6 requires the full installer once because the managed file layout changed.
+- **Community and Mobile:** still disabled in this desktop release. The private Community flow passed synthetic upload, approval, hashtag search, playback and withdrawal checks; public moderation and real-device validation are pending.
+
+## Download and upgrade
+- [Full installer](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.7/Lume-Setup-12.7.exe) — recommended. Close Lume, stop recording and run Setup. Do not uninstall first.
+- [Update package](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.7/Lume-Update-v2-x64.zip) — for the new updater, not manual installation.
+- [SHA-256 checksums](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.7/SHA256SUMS-12.7.txt).
+
+12.6 users should use the full setup once. It upgrades the old managed file layout while preserving local data. The old updater does not read the v2 updater asset. Start menu and Desktop shortcut are now **Lume**; see Settings → About for the version.
+
+## Verification and limitations
+- Public candidate: 93 automated native checks passed (two interactive checks skipped). The guarded Windows clean/12.6 migration tests use copied authentic app files, synthetic clips/settings, pinned package hashes, app/profile smoke and updater rollback checks. Native full-screen gameplay, actual microphones, physical mobile devices and Discord/Roblox presence need broader testing. No claims of independent malware scanning or code signing.
+- Voice Clip is local, off by default and requires per-session consent. Near-by speech can trigger a replay and intended commands may be missed. Microphone recording into clips is separately controlled.
+- Public Community, Mobile, automatic cloud uploads and in-app feedback are disabled. Local capture works without signing in.
+- Unsigned Windows x64 beta; do not disable Windows security. Back up important recordings before any upgrade.
+
+---
+
+## Previous Beta 12.6 release
+
 
 **Public pre-release · December 31, 2026 · Free beta · Windows 10/11 x64**
 

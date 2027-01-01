@@ -8,11 +8,11 @@
 
 A native Windows capture studio. Save the moment, make the cut, and share it on your terms.
 
-**V2 Beta 12.6 · Windows 10/11 x64 · Free public beta**
+**V2 Beta 12.7 · Windows 10/11 x64 · Free public beta**
 
-[**Download Windows installer**](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.6/Lume-Setup-12.6.exe) · [Online installer](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.6/Lume-Setup-12.6-Online.zip) · [Website](https://builtby5.github.io/lume/) · [Release notes](RELEASE-NOTES.md) · [Privacy](PRIVACY.md)
+[**Download Windows installer**](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.7/Lume-Setup-12.7.exe) · [Website](https://builtby5.github.io/lume/) · [Release notes](RELEASE-NOTES.md) · [Privacy](PRIVACY.md)
 
-**Unsigned pre-release. The exact new packages have no verified completed independent antivirus scan. Keep antivirus enabled; [review verification details](SECURITY.md).**
+**Unsigned pre-release. No completed independent antivirus scan is verified for these exact packages. Keep antivirus enabled; [review verification details](SECURITY.md).**
 
 <img src="capture-beta12.webp" width="900" alt="Lume Beta 12-series capture dashboard with replay armed">
 
@@ -20,7 +20,16 @@ A native Windows capture studio. Save the moment, make the cut, and share it on 
 
 </div>
 
-## New in Beta 12.6
+## New in Beta 12.7
+
+- **Instant Replay menu:** improved foreground-game and monitor selection, recent-clip playback, focus restoration and capture exclusion. Borderless/windowed fullscreen is recommended; exclusive fullscreen is not verified.
+- **Voice Clip (Beta):** opt-in, session-only local voice commands such as “Lume, clip that” and “clip that.” Includes guided voice setup, local encrypted voice features and optional microphone noise cleanup. No setup recording or transcript is sent online; physical microphone accuracy varies and has not been established. Direct mic recording remains a separate setting.
+- **Discord and Roblox:** redesigned local presence and better Roblox experience/launcher detection. Actual third-party presence across devices is not yet broadly verified.
+- **New Year for one day:** a seasonal loading accent and gold display-name shimmer on January 1, 2027 local time, automatically reverting January 2.
+- **Installer and updater:** Start menu/desktop shortcut is now Lume; version in About. Clean setup and copied 12.6 upgrade passed; existing clips/settings are retained. 12.6 requires the full installer once because the managed file layout changed.
+- **Community and Mobile:** still disabled in this desktop release. The private Community flow passed synthetic upload, approval, hashtag search, playback and withdrawal checks; public moderation and real-device validation are pending.
+
+## Previous 12.6 improvements
 
 - **Replay reliability:** fixed recording frame-rate handling, including tested 1080p/60 FPS, and remembers the replay on/off choice after restart.
 - **Single window:** opening Lume again restores the existing window rather than running a second capture session.
@@ -39,21 +48,20 @@ A native Windows capture studio. Save the moment, make the cut, and share it on 
 
 | File | Use |
 | --- | --- |
-| [Full setup](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.6/Lume-Setup-12.6.exe) | Recommended; FFmpeg and fixes included |
-| [Online setup ZIP](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.6/Lume-Setup-12.6-Online.zip) | Small verified downloader |
-| [Updater payload](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.6/Lume-Update-x64.zip) | Automatic updating; not the manual installer |
-| [SHA-256 checksums](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.6/SHA256SUMS-12.6.txt) | Verify exact packages |
+| [Full setup](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.7/Lume-Setup-12.7.exe) | Recommended; FFmpeg and fixes included |
+| [Updater payload](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.7/Lume-Update-v2-x64.zip) | Automatic updating; not the manual installer |
+| [SHA-256 checksums](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.7/SHA256SUMS-12.7.txt) | Verify exact packages |
 
 ## Quick start
 
 1. Stop recording and close Lume; run the full setup on Windows x64. Allow at least 1 GB free plus room for recordings.
-2. Launch the installed **Lume Beta 12** Start menu/desktop shortcut to enable update checks.
+2. Launch the installed **Lume** Start menu/desktop shortcut. Existing 12.6 users need the full installer once; do not uninstall first.
 3. Enable Instant Replay and wait for Replay ready. Start with Native / 60 FPS / 16 Mbps and test audio.
 4. Use Alt+X to save, Alt+V to view recent clips; use borderless/windowed mode for the overlay.
 
 ## Known limitations
 
-Device-specific capture performance, exclusive fullscreen, Discord display, 4K/120 FPS, and live account providers need broader testing. Apple sign-in, mobile sharing, cloud clip sync/storage and Lume+ are not active. Both installed shortcuts and direct Lume.exe launch support the update monitor. The legacy uninstaller may leave updater/manifest files. The exact 12.5-to-12.6 package upgrade passed; a future public update still needs live verification.
+Device-specific capture performance, exclusive fullscreen, Discord display, 4K/120 FPS, and live account providers need broader testing. Apple sign-in, Community, mobile sharing, cloud clip sync/storage and Lume+ are not active. Voice Clip is an opt-in beta; real microphone performance remains unverified. Both installed shortcuts and direct Lume.exe launch support the update monitor. The legacy uninstaller may leave updater/manifest files. The 12.7 full installer passed isolated clean and copied 12.6 upgrade tests. The old 12.6 updater cannot apply the new layout; use the full installer once.
 
 [Installer and updates](INSTALLER.md) · [Privacy](PRIVACY.md) · [Security and checksums](SECURITY.md)
 

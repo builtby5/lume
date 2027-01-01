@@ -1,15 +1,16 @@
-# Release verification — Lume V2 Beta 12.6
+# Release verification — Lume V2 Beta 12.7
 
-Current public beta (Windows x64) is **unsigned**. Verify the exact download before running. SHA-256 confirms file identity and integrity; it does not prove malware-free status. No completed independent antivirus result has been verified for these exact 12.6 packages. Do not disable or bypass Windows security.
+The desktop-only Windows x64 beta is **unsigned**. SHA-256 verifies identity and integrity, not malware-free status. No independent antivirus result has been verified for the exact 12.7 packages. Keep Windows security enabled.
 
-| Asset | SHA-256 |
+| File | SHA-256 |
 | --- | --- |
-| [Lume-Setup-12.6.exe](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.6/Lume-Setup-12.6.exe) | `53cf408b3cb95d4d62997163321890d668fffb56e98270b89b8c41cf75bd6ddc` |
-| [Lume-Setup-12.6-Online.zip](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.6/Lume-Setup-12.6-Online.zip) | `8d9803c19e5edefb365f8fa3722a2da2917beea7a9ecccecaa76e749669bd781` |
-| [Lume-Update-x64.zip](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.6/Lume-Update-x64.zip) | `92501739cec247e532fc77dfa839e070b9b7e59ad92c68924228d710cb814106` |
+| [Lume-Setup-12.7.exe](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.7/Lume-Setup-12.7.exe) | `a54991d5edacbd5475dfef0d2d4af492ba214d88ae74cd3789f2c37266cd307f` |
+| [Lume-Update-v2-x64.zip](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.7/Lume-Update-v2-x64.zip) | `0c2853232ea0c6eb66771d22de1a34b5beff0c3bb041e0536c333c537bc5d3be` |
 
-[Current checksums](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.6/SHA256SUMS-12.6.txt).
+[Download SHA-256 checksums](https://github.com/builtby5/lume/releases/download/v2.0.0-beta.12.7/SHA256SUMS-12.7.txt).
 
-Use PowerShell: `Get-FileHash .\Lume-Setup-12.6.exe -Algorithm SHA256`. Do not run unexpected hashes. Installer and updater use official GitHub HTTPS asset verification; per-update action requires consent. This is not an independent signature or security audit. Code signing is planned.
+PowerShell: `Get-FileHash .\Lume-Setup-12.7.exe -Algorithm SHA256`. Do not run unexpected hashes. The installer validates managed file checksums, the updater verifies official GitHub HTTPS assets and requires user consent. No code signing or independent security audit is asserted.
 
-Previous **Beta 9** reports (December 24 UTC) had unresolved detections (Lume.exe 1/70, Lume-Mobile.exe 1/70, ZIP 1/67; installer analysis failed). Those are historical reports for different exact files, not results for Beta 12.6. [Historical release](https://github.com/builtby5/lume/releases/tag/v2.0.0-beta.9).
+Community/Mobile and automatic cloud clip uploads are disabled. Voice Clip requires explicit per-session consent and uses on-device processing. [Privacy](PRIVACY.md).
+
+Previous **Beta 9** reports had unresolved detections for different historical files; they do not establish anything about Beta 12.7. [Historical release](https://github.com/builtby5/lume/releases/tag/v2.0.0-beta.9).
